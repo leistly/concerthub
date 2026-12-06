@@ -1,65 +1,55 @@
 # ConcertHub
 
-A full-stack web application for discovering concerts, booking tickets, managing live events, and validating entry passes. Built with PHP, MySQL, and JavaScript, ConcertHub supports end-to-end event operations across three dedicated user roles: **Customers**, **Organizers**, and **Administrators**.
+A full-stack concert ticketing and event management web application built with PHP, MySQL, and JavaScript. ConcertHub manages end-to-end event operations across three role-based portals: **Customers**, **Event Organizers**, and **Administrators**.
 
-**Live Demo:** [concerthub.argy.host](https://concerthub.argy.host)
+**Live Application:** [concerthub.argy.host](https://concerthub.argy.host)
+
+> **Note:** Source code is kept private to protect deployment configurations and live business logic. This repository showcases the platform's architecture, features, and interface previews.
 
 ---
 
-## Key Features
+## Screenshots
 
-### Customer Portal (`/customer`)
-* **Event Discovery:** Browse upcoming concerts with event banners, schedules, and venue/seating maps.
-* **Reservation & Checkout Flow:** Temporary ticket reservation locking (`release_reservation.php`), checkout processing, and integrated mock payment simulation.
-* **Digital Tickets & Receipts:** Instant generation of digital event passes (`ticket_pass.php`) and itemized purchase receipts (`receipt.php`).
-* **Account Management:** Manage personal profiles, view active and past tickets, and contact event support.
+### Public Event Discovery & Landing Page
+![Landing Page](screenshots/landing-page.png)
 
-### Organizer Portal (`/organizer`)
-* **Event Management:** Create, edit, and control event publication statuses with custom event banners and venue maps.
-* **Gate Ticket Scanner:** Real-time ticket validation interface (`organizer_scan.php`) for verifying attendee passes at venue entry.
-* **Financials & Payouts:** Track ticket sales performance and manage organizer payout requests.
-* **Organizer Onboarding:** Submit business/identity verification documents (`uploads/documents`) and manage organizer profiles.
+### Customer Dashboard & Digital Ticket Pass
+![Customer Tickets](screenshots/customer-tickets.png)
 
-### Admin Portal (`/admin`)
-* **Platform Oversight:** Centralized dashboard monitoring platform-wide ticket volume, revenue, and user activity.
-* **User & Event Moderation:** Full CRUD management for user accounts, organizer approvals, and listed events.
-* **Ticket Support Tools:** Search, inspect, and update individual ticket records directly from the admin panel.
-* **Finances & Audit Logs:** Track platform financial records and monitor system activity logs.
+### Organizer Dashboard & Gate Ticket Scanner
+![Organizer Portal](screenshots/organizer-portal.png)
 
-### Authentication & Notifications
-* **Account Security:** User registration, email verification (`verify.php`, `resend_verification.php`), and token-based password reset workflows.
-* **Automated Emails:** Transactional email delivery powered by **PHPMailer** (`SMTP` / `OAuth`).
-* **Interactive UI Feedback:** Custom-themed alerts and confirmation modals powered by **SweetAlert2**.
+### Admin Control Panel & Financial Overview
+![Admin Dashboard](screenshots/admin-dashboard.png)
+
+---
+
+## Core Features
+
+### Customer Experience
+* **Event Browsing:** Explore upcoming concerts with event banners, schedules, and venue/seating maps.
+* **Reservation & Checkout:** Temporary seat/ticket locking during checkout with integrated payment confirmation and itemized digital receipts.
+* **Digital Event Passes:** Instant access to scannable event passes and order history from the customer dashboard.
+
+### Event Organizer Portal
+* **Event Publishing:** Create and manage concert listings with custom banners, venue layouts, and ticket tiers.
+* **Gate Entry Scanner:** Built-in ticket verification scanner for validating attendee passes at the venue.
+* **Sales & Payouts:** Monitor ticket sales performance and manage organizer payout requests.
+
+### Admin Control Panel
+* **Platform Analytics:** Centralized overview of total ticket sales, revenue, active events, and user activity.
+* **User & Event Moderation:** Full management over customer accounts, organizer verification documents, and published events.
+* **Ticket Support & Audit Logs:** Look up or update individual tickets and track system-wide activity logs.
+
+### Security & Notifications
+* **Role-Based Access Control:** Separate authentication flows and protected dashboards for customers, organizers, and admins.
+* **Automated Email Workflows:** Account verification and token-based password recovery powered by PHPMailer.
 
 ---
 
 ## Tech Stack
 
-* **Backend:** PHP (Procedural / Modular Architecture)
+* **Backend:** PHP
 * **Database:** MySQL / MariaDB
 * **Frontend:** HTML5, CSS3, Vanilla JavaScript
-* **Libraries & Integrations:**
-  * [PHPMailer](https://github.com/PHPMailer/PHPMailer) — SMTP transactional emails & verification
-  * [SweetAlert2](https://sweetalert2.github.io/) — Custom themed notifications & alerts
-
----
-
-## Project Structure
-
-```text
-concerthub/
-├── admin/                  # Admin dashboard, user/event CRUD, ticket lookup, finances & logs
-├── customer/               # Customer dashboard, checkout, mock payment, receipts & ticket passes
-├── organizer/              # Organizer dashboard, event creation, ticket scanner & payouts
-├── phpmailer/              # PHPMailer library for SMTP email delivery
-├── uploads/                # Uploaded media (event banners, venue maps, profile pics, verification docs)
-├── db_connect.php          # Database connection configuration
-├── mailer.php              # Email helper and SMTP configuration
-├── sweetalert_theme.php    # Custom SweetAlert2 styling and alert wrappers
-├── index.php               # Public landing page and event showcase
-├── login.php               # User authentication
-├── signup.php              # New account registration
-├── verify.php              # Email address verification
-├── forgot_password.php     # Password recovery request
-├── reset_password.php      # Password reset handler
-└── script.js               # Global client-side scripts
+* **Integrations:** PHPMailer (SMTP transactional emails), SweetAlert2 (interactive UI alerts)
